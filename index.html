@@ -1,4 +1,4 @@
-html_code = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -613,12 +613,12 @@ html_code = """<!DOCTYPE html>
         <div class="m-lbl">Zero-Shot Claude Haiku vs. 84.0% NB &amp; 69.7% VADER</div>
       </div>
       <div class="metric-tile">
-        <div class="m-val">0.8364 ROC-AUC</div>
-        <div class="m-lbl">Tuned Gradient Boosting Churn Model (7,032 Customers)</div>
+        <div class="m-val">3 Domains</div>
+        <div class="m-lbl">Milestone 3 ML: Earthquakes, Retail &amp; E-Commerce</div>
       </div>
       <div class="metric-tile">
-        <div class="m-val">7,197 Apps</div>
-        <div class="m-lbl">iOS App Store Pricing, Rating &amp; Genre EDA</div>
+        <div class="m-val">AI Jobs EDA</div>
+        <div class="m-lbl">Milestone 2 Exploratory Data Analysis on AI Job Trends</div>
       </div>
     </div>
   </header>
@@ -632,9 +632,10 @@ html_code = """<!DOCTYPE html>
         and project delivery who is expanding into data science and artificial intelligence.
       </p>
       <p>
-        Through my Python for Data and AI bootcamp, I've built end-to-end projects covering modular Python
-        application design, SQL and relational querying, exploratory data analysis, leakage-safe supervised
-        machine learning, NLP sentiment benchmarking, and LLM-integrated Streamlit apps.
+        Through my Python for Data and AI bootcamp, I've built hands-on projects covering Python
+        foundations, SQL and relational querying, exploratory data analysis on AI job trends, multi-domain
+        machine learning across earthquakes, retail, and e-commerce, NLP sentiment benchmarking, and
+        LLM-integrated Streamlit applications.
       </p>
       <p>
         This portfolio brings those milestones and my team capstone together, highlighting exact metrics,
@@ -663,7 +664,7 @@ html_code = """<!DOCTYPE html>
       <div class="project-card featured-card" data-category="capstone ml">
         <div>
           <div class="card-eyebrow">Capstone Project &bull; Team Deliverable</div>
-          <h3>BuildWise — Residential Cost &amp; Schedule Estimator</h3>
+          <h3>BuildWise Capstone — Residential Cost &amp; Schedule Estimator</h3>
           <p>
             Full-stack Streamlit app for Philippine residential builds combining Ridge cost regression,
             Gradient Boosting duration forecasting, 8-trade cost shares, CPM Gantt scheduling, and
@@ -690,20 +691,19 @@ html_code = """<!DOCTYPE html>
       <!-- MILESTONE 1 -->
       <div class="project-card" data-category="data">
         <div>
-          <div class="card-eyebrow">Milestone Project 1 &bull; Individual</div>
-          <h3>SmartSpend — CLI Personal Expense Tracker</h3>
+          <div class="card-eyebrow">Milestone 1 &bull; Python Foundations</div>
+          <h3>Password Strength Checker</h3>
           <p>
-            Modular 3-file Python command-line finance manager (<code>main.py</code>, <code>tracker.py</code>, <code>storage.py</code>)
-            with strict input validation, JSON persistence, CSV export, and automated 80%/100% monthly budget alerts.
+            Python foundations project focused on password strength evaluation and rule checking using core
+            Python logic, string inspection, and control flow.
           </p>
           <div class="key-findings">
-            <strong>Highlights:</strong> Zero third-party runtime dependencies, 6 expense categories, month/category filtering, and resilient file-recovery handling.
+            <strong>Focus:</strong> Password strength validation logic, conditional rules, and clean Python scripting fundamentals.
           </div>
           <div class="tags">
             <span class="tag">Python</span>
-            <span class="tag">CLI</span>
-            <span class="tag">JSON / CSV</span>
-            <span class="tag">Software Design</span>
+            <span class="tag">Password Strength Checker</span>
+            <span class="tag">Jupyter</span>
           </div>
         </div>
         <div class="card-actions">
@@ -715,25 +715,25 @@ html_code = """<!DOCTYPE html>
       <!-- MILESTONE 2 -->
       <div class="project-card" data-category="data">
         <div>
-          <div class="card-eyebrow">Milestone Project 2 &bull; EDA</div>
-          <h3>Apple App Store Pricing &amp; Ratings EDA</h3>
+          <div class="card-eyebrow">Milestone 2 &bull; EDA</div>
+          <h3>AI Trends for Jobs — Exploratory Data Analysis</h3>
           <p>
-            Statistical exploratory data analysis of 7,197 iOS apps examining pricing tiers, freemium vs. paid quality,
-            genre saturation, file size, and user rating volume drivers.
+            Exploratory data analysis examining trends in AI-related jobs, roles, skills, and market patterns
+            using Python data analysis and visualization workflows.
           </p>
           <div class="key-findings">
-            <strong>Results:</strong> Paid apps average 3.72 vs. 3.38 for free apps—largely driven by 22.88% unrated free apps; <code>log_rating_count</code> correlates at <em>r</em> = 0.45.
+            <strong>Focus:</strong> Data cleaning, distribution and trend exploration, and visual insights on AI job market patterns.
           </div>
           <div class="tags">
             <span class="tag">Python</span>
+            <span class="tag">EDA</span>
+            <span class="tag">AI Trends for Jobs</span>
             <span class="tag">Pandas</span>
-            <span class="tag">Seaborn</span>
-            <span class="tag">Matplotlib</span>
             <span class="tag">Jupyter</span>
           </div>
         </div>
         <div class="card-actions">
-          <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="project-link">View GitHub &rarr;</a>
+          <a href="https://github.com/paulealecmagne/Milestone-Project-2-EDA" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
           <a href="#study-m2" class="detail-jump">Case Study &darr;</a>
         </div>
       </div>
@@ -741,20 +741,21 @@ html_code = """<!DOCTYPE html>
       <!-- MILESTONE 3 -->
       <div class="project-card" data-category="ml">
         <div>
-          <div class="card-eyebrow">Milestone Project 3 &bull; Supervised ML</div>
-          <h3>Telco Customer Churn Prediction Pipeline</h3>
+          <div class="card-eyebrow">Milestone 3 &bull; Machine Learning</div>
+          <h3>Machine Learning: Earthquakes, Retail &amp; E-Commerce</h3>
           <p>
-            Leakage-free classification workflow comparing Dummy, Logistic Regression, Random Forest, and tuned
-            Gradient Boosting models across 7,032 telecom subscribers with decision threshold optimization.
+            Machine learning project combining workflows and modeling across three distinct domains:
+            earthquakes, retail data, and e-commerce.
           </p>
           <div class="key-findings">
-            <strong>Results:</strong> 0.8364 test ROC-AUC and 0.6251 test F1 (78.07% recall) at threshold 0.31; month-to-month contracts show 42.7% churn.
+            <strong>Focus:</strong> Applied machine learning across seismic/earthquake data, retail data, and e-commerce datasets.
           </div>
           <div class="tags">
             <span class="tag">Python</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">Gradient Boosting</span>
-            <span class="tag">Jupyter</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Earthquakes</span>
+            <span class="tag">Retail</span>
+            <span class="tag">E-Commerce</span>
           </div>
         </div>
         <div class="card-actions">
@@ -766,8 +767,8 @@ html_code = """<!DOCTYPE html>
       <!-- MILESTONE 4 -->
       <div class="project-card" data-category="ml">
         <div>
-          <div class="card-eyebrow">Milestone Project 4 &bull; NLP &amp; LLMs</div>
-          <h3>Movie Review Sentiment &amp; LLM Benchmark</h3>
+          <div class="card-eyebrow">Milestone 4 &bull; AI, NLP &amp; LLMs</div>
+          <h3>AI Sentiment Analysis &amp; LLM Benchmark</h3>
           <p>
             Three-paradigm sentiment benchmark comparing VADER, TF-IDF + Multinomial Na&iuml;ve Bayes, and zero-shot
             Claude Haiku on 300 frozen IMDB test reviews and 30 linguistic hard cases.
@@ -777,6 +778,7 @@ html_code = """<!DOCTYPE html>
           </div>
           <div class="tags">
             <span class="tag">Python</span>
+            <span class="tag">AI</span>
             <span class="tag">NLP</span>
             <span class="tag">VADER</span>
             <span class="tag">TF-IDF + NB</span>
@@ -784,7 +786,7 @@ html_code = """<!DOCTYPE html>
           </div>
         </div>
         <div class="card-actions">
-          <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="project-link">View GitHub &rarr;</a>
+          <a href="https://github.com/paulealecmagne/Milestone-Project-4-AI" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
           <a href="#study-m4" class="detail-jump">Case Study &darr;</a>
         </div>
       </div>
@@ -836,7 +838,7 @@ html_code = """<!DOCTYPE html>
   <section id="deep-dives">
     <h2 class="section-title"><span>03.</span> Technical Case Studies</h2>
     <p class="section-desc">
-      Detailed breakdowns of datasets, cleaning steps, exploratory analysis, modeling decisions, evaluation metrics, and engineering guardrails verified directly from the project notebooks and source scripts.
+      Detailed breakdowns of datasets, cleaning steps, exploratory analysis, modeling decisions, evaluation metrics, and engineering guardrails from the project notebooks and source scripts.
     </p>
 
     <!-- CASE STUDY: CAPSTONE -->
@@ -844,7 +846,7 @@ html_code = """<!DOCTYPE html>
       <div class="case-header">
         <div>
           <div class="card-eyebrow">Capstone Deliverable &bull; Collaborative (Dustin Billones, Nathan Cual, Erika Dela Cruz, Alec Paule)</div>
-          <h3>BuildWise — Residential Cost &amp; Schedule Estimator</h3>
+          <h3>BuildWise Capstone — Residential Cost &amp; Schedule Estimator</h3>
           <p class="case-subtitle">
             <strong>Objective:</strong> Unify early Philippine residential construction planning—cost per sqm, total PHP budget, 80% uncertainty range, 8-trade component breakdown, illustrative CPM Gantt schedule, and plain-language AI summary—into one Streamlit application from a 7-input project brief.
           </p>
@@ -937,10 +939,10 @@ html_code = """<!DOCTYPE html>
     <article id="study-m1" class="case-study">
       <div class="case-header">
         <div>
-          <div class="card-eyebrow">Milestone Project 1 &bull; Individual Project (Alec Paule)</div>
-          <h3>SmartSpend — CLI Personal Expense Tracker</h3>
+          <div class="card-eyebrow">Milestone 1 &bull; Python Foundations</div>
+          <h3>Password Strength Checker</h3>
           <p class="case-subtitle">
-            <strong>Objective:</strong> Build a reliable, zero-dependency Python command-line personal finance tool for logging expenses, filtering by category or month, exporting CSVs, and tracking monthly budget thresholds.
+            <strong>Objective:</strong> Evaluate password strength and validation criteria using Python programming fundamentals.
           </p>
         </div>
         <a href="https://github.com/paulealecmagne/Milestone-Project-1-Python-Foundations" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
@@ -948,18 +950,18 @@ html_code = """<!DOCTYPE html>
 
       <div class="case-grid">
         <div class="case-box">
-          <h4>Architecture &amp; Capabilities</h4>
+          <h4>Core Implementation</h4>
           <ul>
-            <li><strong>3-Module Separation:</strong> <code>main.py</code> (CLI menu loop and prompts), <code>tracker.py</code> (<code>ExpenseTracker</code> logic, filtering, summaries, and budget alerts), and <code>storage.py</code> (JSON persistence and CSV export).</li>
-            <li><strong>7 Menu Actions &amp; 6 Categories:</strong> Supports adding, viewing (sorted by date), filtering by category (<code>Food</code>, <code>Transport</code>, <code>Bills</code>, <code>Entertainment</code>, <code>Shopping</code>, <code>Other</code>) or <code>YYYY-MM</code> month, summarizing totals, configuring monthly limits, and exporting to CSV.</li>
+            <li><strong>Password Strength Evaluation:</strong> Built a password strength checker in Python to evaluate inputs against password rules and strength criteria.</li>
+            <li><strong>Foundational Logic:</strong> Applied string handling, conditionals, and structured Python logic as an early milestone in the bootcamp.</li>
           </ul>
         </div>
 
         <div class="case-box">
-          <h4>Validation, Alerts &amp; Debugging</h4>
+          <h4>Skills &amp; Progression</h4>
           <ul>
-            <li><strong>Defensive Input Hygiene:</strong> Validates positive finite amounts (blocking <code>NaN</code>/<code>inf</code>), strict <code>YYYY-MM-DD</code> dates via <code>datetime.strptime</code>, non-empty descriptions, and case-insensitive categories.</li>
-            <li><strong>Bug Fixes &amp; Thresholds:</strong> Triggers budget warnings at &ge;80% and exceeded alerts at &gt;100% of monthly limit; fixed budget-update disk persistence and narrowed exception handling to <code>(OSError, TypeError, ValueError)</code>.</li>
+            <li><strong>Python Fundamentals:</strong> Practiced writing readable, rule-based Python logic and debugging input checks.</li>
+            <li><strong>Foundation for Later Modules:</strong> Established core Python habits carried forward into data analysis, machine learning, and application development.</li>
           </ul>
         </div>
       </div>
@@ -969,28 +971,29 @@ html_code = """<!DOCTYPE html>
     <article id="study-m2" class="case-study">
       <div class="case-header">
         <div>
-          <div class="card-eyebrow">Milestone Project 2 &bull; Exploratory Data Analysis</div>
-          <h3>Apple App Store Pricing &amp; Ratings EDA</h3>
+          <div class="card-eyebrow">Milestone 2 &bull; Exploratory Data Analysis</div>
+          <h3>AI Trends for Jobs — Exploratory Data Analysis</h3>
           <p class="case-subtitle">
-            <strong>Objective:</strong> Explore 7,197 iOS apps (<code>AppleStore.csv</code>) across 16 columns to evaluate how pricing tiers, genre competition, app file size, and rating volume influence user ratings.
+            <strong>Objective:</strong> Conduct exploratory data analysis on AI Trends for Jobs to examine patterns, distributions, and key takeaways across job data.
           </p>
         </div>
+        <a href="https://github.com/paulealecmagne/Milestone-Project-2-EDA" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
       </div>
 
       <div class="case-grid">
         <div class="case-box">
-          <h4>Cleaning, Skewness &amp; Feature Engineering</h4>
+          <h4>Exploratory Data Analysis Workflow</h4>
           <ul>
-            <li><strong>Data Audit:</strong> Verified 0 missing values and 0 duplicates across 7,197 apps; identified severe right-skewness in <code>price</code> (mean $1.73, median $0.00, max $299.99), <code>rating_count_tot</code> (mean 12,892.9, median 300, max 2,974,676), and <code>size_bytes</code> (mean ~199.13 MB, max ~3.75 GB).</li>
-            <li><strong>Engineered Features:</strong> Created <code>is_free</code>, <code>price_tier</code> (5 buckets), <code>size_mb</code>, <code>log_rating_count</code>, <code>is_rated</code>, and <code>high_rated</code> (<code>&ge; 4.0</code>).</li>
+            <li><strong>Dataset Inspection &amp; Cleaning:</strong> Explored structure, data types, missing values, and distributions within the AI Trends for Jobs dataset.</li>
+            <li><strong>Trend &amp; Pattern Discovery:</strong> Analyzed job-related categories, roles, and patterns across AI job trends.</li>
           </ul>
         </div>
 
         <div class="case-box">
-          <h4>Statistical Findings &amp; Visualizations</h4>
+          <h4>Visualizations &amp; Insights</h4>
           <ul>
-            <li><strong>Freemium vs. Paid Quality:</strong> Free apps represent 56.36% (4,056) vs. 43.64% paid (3,141); paid apps average 3.72 vs. 3.38 stars because 22.88% of free apps have 0 reviews (vs. 5.79% of paid apps), whereas rated apps average 4.04 vs. 3.95.</li>
-            <li><strong>Genre &amp; Engagement Drivers:</strong> Games account for 53.66% of apps (3,862), while Productivity (4.01) and Music (3.98) lead average rating; <code>log_rating_count</code> correlates with rating at <code>r = 0.45</code> vs. <code>r = 0.05</code> for raw price across 7 visualizations.</li>
+            <li><strong>Visual Summaries:</strong> Created charts and summary tables to highlight key trends in AI-related employment.</li>
+            <li><strong>Analytical Foundation:</strong> Built practical skills in Python data exploration prior to supervised machine learning and NLP milestones.</li>
           </ul>
         </div>
       </div>
@@ -1000,10 +1003,10 @@ html_code = """<!DOCTYPE html>
     <article id="study-m3" class="case-study">
       <div class="case-header">
         <div>
-          <div class="card-eyebrow">Milestone Project 3 &bull; Supervised Classification</div>
-          <h3>Telco Customer Churn Prediction Pipeline</h3>
+          <div class="card-eyebrow">Milestone 3 &bull; Machine Learning</div>
+          <h3>Machine Learning: Earthquakes, Retail &amp; E-Commerce</h3>
           <p class="case-subtitle">
-            <strong>Objective:</strong> Build a leak-free machine learning pipeline on 7,032 telecom customer records to predict customer churn and optimize probability thresholds for retention outreach.
+            <strong>Objective:</strong> Apply machine learning workflows across three problem areas—earthquakes, retail data, and e-commerce.
           </p>
         </div>
         <a href="https://github.com/paulealecmagne/Milestone-3-Machine-Learning" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
@@ -1011,18 +1014,18 @@ html_code = """<!DOCTYPE html>
 
       <div class="case-grid">
         <div class="case-box">
-          <h4>Preprocessing &amp; Feature Engineering</h4>
+          <h4>Multi-Domain ML Scope</h4>
           <ul>
-            <li><strong>Data Hygiene:</strong> Coerced <code>TotalCharges</code> to numeric and removed 11 blank-charge rows (7,043 &rarr; 7,032; 26.58% churn rate), dropped <code>customerID</code>, mapped binary columns to <code>0/1</code>, and engineered <code>ServiceCount</code>, <code>AvgMonthlyCharge</code>, and <code>ChargeRatio</code>.</li>
-            <li><strong>Leakage Prevention:</strong> Performed an 80/20 stratified split (5,625 train / 1,407 test) before fitting <code>StandardScaler</code> and <code>OneHotEncoder(handle_unknown="ignore")</code> inside <code>ColumnTransformer</code> and <code>Pipeline</code>.</li>
+            <li><strong>Earthquakes Data:</strong> Applied machine learning workflows to seismic / earthquake data.</li>
+            <li><strong>Retail &amp; E-Commerce Data:</strong> Built and evaluated predictive models across both traditional retail data and e-commerce datasets.</li>
           </ul>
         </div>
 
         <div class="case-box">
-          <h4>Model Benchmark &amp; Threshold Tuning</h4>
+          <h4>Modeling &amp; Evaluation</h4>
           <ul>
-            <li><strong>Model Selection:</strong> Compared Dummy, Logistic Regression, Random Forest, and Gradient Boosting via 5-fold Stratified CV; tuned Gradient Boosting via <code>RandomizedSearchCV</code> (15 candidates, 75 fits), achieving 0.8482 CV ROC-AUC and 0.8364 test ROC-AUC.</li>
-            <li><strong>Threshold Optimization:</strong> Tuning probability threshold on out-of-fold predictions from 0.50 to 0.31 boosted test F1 from 0.5567 to 0.6251 (78.07% recall, catching 292 of 374 churned test customers).</li>
+            <li><strong>End-to-End ML Practice:</strong> Prepared features, trained models in Python, and evaluated performance across distinct domain datasets.</li>
+            <li><strong>Cross-Domain Adaptability:</strong> Demonstrated how core ML modeling workflows adapt to physical/event data as well as retail and e-commerce data.</li>
           </ul>
         </div>
       </div>
@@ -1032,12 +1035,13 @@ html_code = """<!DOCTYPE html>
     <article id="study-m4" class="case-study">
       <div class="case-header">
         <div>
-          <div class="card-eyebrow">Milestone Project 4 &bull; NLP &amp; LLM Benchmarking</div>
-          <h3>Movie Review Sentiment Classification &amp; LLM Benchmark</h3>
+          <div class="card-eyebrow">Milestone 4 &bull; AI, NLP &amp; LLMs</div>
+          <h3>AI Sentiment Analysis &amp; LLM Benchmark</h3>
           <p class="case-subtitle">
             <strong>Objective:</strong> Compare VADER, TF-IDF + Multinomial Na&iuml;ve Bayes, and zero-shot Claude Haiku across 300 frozen IMDB movie reviews and 30 linguistic hard cases to evaluate accuracy vs. latency and API cost.
           </p>
         </div>
+        <a href="https://github.com/paulealecmagne/Milestone-Project-4-AI" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
       </div>
 
       <div class="case-grid">
@@ -1074,7 +1078,7 @@ html_code = """<!DOCTYPE html>
           <div class="skill">NumPy</div>
           <div class="skill">Jupyter Notebook</div>
           <div class="skill">Feature Engineering</div>
-          <div class="skill">Statistical EDA</div>
+          <div class="skill">AI Trends EDA</div>
         </div>
       </div>
 
@@ -1083,8 +1087,7 @@ html_code = """<!DOCTYPE html>
         <div class="skills">
           <div class="skill">Scikit-learn</div>
           <div class="skill">Gradient Boosting</div>
-          <div class="skill">Ridge &amp; Logistic Regression</div>
-          <div class="skill">Random Forest</div>
+          <div class="skill">Ridge Regression</div>
           <div class="skill">TF-IDF &amp; Na&iuml;ve Bayes</div>
           <div class="skill">VADER Sentiment</div>
           <div class="skill">Cross-Validation &amp; Tuning</div>
@@ -1153,9 +1156,3 @@ html_code = """<!DOCTYPE html>
 
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Updated index.html successfully. Bytes:", len(html_code))
