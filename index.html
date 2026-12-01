@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Alec Magne Paule | Data & AI Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alec Magne Paule | Data &amp; AI Portfolio</title>
 
   <style>
     * {
@@ -19,37 +18,62 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background: #0b1120;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.10), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.08), transparent 32%),
+        #0b1120;
       color: #e5e7eb;
-      line-height: 1.6;
+      line-height: 1.65;
+    }
+
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #7dd3fc;
     }
 
     /* NAVIGATION */
-
     nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.88);
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
-      padding: 25px 30px;
+      padding: 20px 30px;
     }
 
     .logo {
       color: #38bdf8;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: bold;
+      letter-spacing: -0.02em;
     }
 
     nav ul {
       display: flex;
       list-style: none;
-      gap: 30px;
+      gap: 26px;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: #cbd5e1;
       text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
     }
 
     nav a:hover {
@@ -57,38 +81,39 @@
     }
 
     /* HERO */
-
     .hero {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
       min-height: 75vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 80px 30px;
+      padding: 72px 30px 64px;
     }
 
     .intro {
       color: #38bdf8;
       margin-bottom: 10px;
       font-weight: bold;
+      letter-spacing: 0.03em;
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-      line-height: 1;
-      color: white;
-      margin-bottom: 20px;
+      font-size: clamp(2.8rem, 7.5vw, 5.4rem);
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 18px;
     }
 
     .hero h2 {
-      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-size: clamp(1.35rem, 3.5vw, 2.25rem);
       color: #94a3b8;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
+      font-weight: 700;
     }
 
-    .hero p {
-      max-width: 700px;
+    .hero p.lead {
+      max-width: 740px;
       color: #94a3b8;
       font-size: 1.05rem;
     }
@@ -96,7 +121,7 @@
     .buttons {
       display: flex;
       gap: 15px;
-      margin-top: 35px;
+      margin-top: 32px;
       flex-wrap: wrap;
     }
 
@@ -107,6 +132,7 @@
       text-decoration: none;
       font-weight: bold;
       transition: 0.2s;
+      font-size: 0.95rem;
     }
 
     .button-primary {
@@ -116,6 +142,7 @@
 
     .button-primary:hover {
       background: #7dd3fc;
+      color: #0b1120;
     }
 
     .button-secondary {
@@ -127,64 +154,163 @@
       background: rgba(56, 189, 248, 0.1);
     }
 
-    /* GENERAL SECTIONS */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 44px;
+    }
 
+    .metric-tile {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .metric-tile .m-val {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .metric-tile:nth-child(2) .m-val { color: #34d399; }
+    .metric-tile:nth-child(3) .m-val { color: #fbbf24; }
+    .metric-tile:nth-child(4) .m-val { color: #a78bfa; }
+
+    .metric-tile .m-lbl {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* GENERAL SECTIONS */
     section {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: auto;
-      padding: 80px 30px;
+      padding: 72px 30px;
     }
 
     .section-title {
-      color: white;
+      color: #ffffff;
       font-size: 2rem;
-      margin-bottom: 35px;
+      margin-bottom: 14px;
     }
 
     .section-title span {
       color: #38bdf8;
     }
 
-    /* ABOUT */
+    .section-desc {
+      color: #94a3b8;
+      max-width: 760px;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
 
+    /* ABOUT */
     .about {
-      max-width: 800px;
+      max-width: 820px;
       color: #94a3b8;
     }
 
     .about p {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
     }
 
-    /* PROJECTS */
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
 
+    .filter-btn {
+      background: #111827;
+      color: #cbd5e1;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #0b1120;
+      border-color: #38bdf8;
+    }
+
+    /* PROJECTS GRID */
     .projects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
     }
 
     .project-card {
       background: #111827;
       border: 1px solid #1e293b;
       border-radius: 12px;
-      padding: 30px;
+      padding: 28px;
       transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .project-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: #38bdf8;
     }
 
+    .project-card.featured-card {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.06) 0%, #111827 36%);
+    }
+
+    .card-eyebrow {
+      font-size: 0.76rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .featured-card .card-eyebrow {
+      color: #fbbf24;
+    }
+
     .project-card h3 {
-      color: white;
+      color: #ffffff;
       margin-bottom: 12px;
+      font-size: 1.25rem;
     }
 
     .project-card p {
       color: #94a3b8;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .key-findings {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .key-findings strong {
+      color: #ffffff;
     }
 
     .tags {
@@ -197,43 +323,219 @@
     .tag {
       background: #172554;
       color: #7dd3fc;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 15px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag.amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
     }
 
     .project-link {
       color: #38bdf8;
       text-decoration: none;
       font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .project-link:hover {
+      color: #7dd3fc;
+    }
+
+    .detail-jump {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .detail-jump:hover {
+      color: #38bdf8;
+    }
+
+    /* DEEP-DIVE CASE STUDIES */
+    .case-study {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .case-study.capstone-study {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .case-header {
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .case-header h3 {
+      color: #ffffff;
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .case-subtitle {
+      color: #94a3b8;
+      margin-top: 6px;
+      max-width: 820px;
+      font-size: 0.96rem;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .case-box {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .case-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .case-box h4 {
+      color: #38bdf8;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .case-box ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.91rem;
+    }
+
+    .case-box li {
+      margin-bottom: 8px;
+    }
+
+    .case-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .case-box strong {
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    th {
+      background: #162033;
+      color: #ffffff;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      margin-top: 18px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid #38bdf8;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .capstone-study .callout {
+      background: rgba(251, 191, 36, 0.08);
+      border-left-color: #fbbf24;
+    }
+
+    .callout strong {
+      color: #ffffff;
     }
 
     /* SKILLS */
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-panel {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .skill-panel h3 {
+      color: #38bdf8;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .skill {
-      background: #111827;
+      background: #0b1120;
       border: 1px solid #1e293b;
       border-radius: 8px;
-      padding: 12px 18px;
+      padding: 8px 13px;
       color: #cbd5e1;
+      font-size: 0.86rem;
     }
 
     /* CONTACT */
-
     .contact {
       text-align: center;
-      max-width: 700px;
+      max-width: 720px;
     }
 
     .contact p {
       color: #94a3b8;
-      margin: 20px 0 30px;
+      margin: 18px 0 28px;
     }
 
     footer {
@@ -241,18 +543,27 @@
       padding: 35px;
       color: #64748b;
       border-top: 1px solid #1e293b;
-      margin-top: 50px;
+      margin-top: 40px;
+      font-size: 0.9rem;
     }
 
     /* MOBILE */
-
-    @media (max-width: 650px) {
+    @media (max-width: 680px) {
       nav ul {
         display: none;
       }
 
       .hero {
         min-height: 70vh;
+        padding: 56px 20px;
+      }
+
+      section {
+        padding: 56px 20px;
+      }
+
+      .case-study {
+        padding: 22px 18px;
       }
     }
   </style>
@@ -261,327 +572,590 @@
 <body>
 
   <!-- NAVIGATION -->
-
   <nav>
-    <div class="logo">AMP.</div>
-
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-inner">
+      <div class="logo">AMP.</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#deep-dives">Case Studies</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
-
   <!-- HERO -->
-
   <header class="hero">
-
     <p class="intro">Hello, I'm</p>
-
     <h1>Alec Magne Paule.</h1>
-
     <h2>Exploring data, analytics, machine learning and AI.</h2>
-
-    <p>
-      Welcome to my portfolio. This site documents my journey through
-      Python, SQL, data analysis, machine learning, natural language
-      processing and artificial intelligence through projects I built
-      during my Python for Data and AI bootcamp.
+    <p class="lead">
+      Welcome to my portfolio. This site documents my journey through Python, SQL, data analysis,
+      machine learning, natural language processing, and artificial intelligence through projects I built
+      during my Python for Data and AI bootcamp—culminating in <strong>BuildWise</strong>, an end-to-end
+      residential cost and schedule estimation web application.
     </p>
 
     <div class="buttons">
-
-      <a href="#projects" class="button button-primary">
-        View My Projects
-      </a>
-
-      <a href="https://github.com/paulealecmagne"
-         target="_blank"
-         class="button button-secondary">
-        GitHub Profile
-      </a>
-
+      <a href="#projects" class="button button-primary">View My Projects</a>
+      <a href="#deep-dives" class="button button-secondary">Read Technical Case Studies</a>
+      <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="button button-secondary">GitHub Profile</a>
     </div>
 
+    <div class="hero-metrics">
+      <div class="metric-tile">
+        <div class="m-val">5.23% MAPE</div>
+        <div class="m-lbl">Capstone Cost Model (0.9739 Log-R&sup2; on 806 Projects)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-val">92.0% Acc</div>
+        <div class="m-lbl">Zero-Shot Claude Haiku vs. 84.0% NB &amp; 69.7% VADER</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-val">0.8364 ROC-AUC</div>
+        <div class="m-lbl">Tuned Gradient Boosting Churn Model (7,032 Customers)</div>
+      </div>
+      <div class="metric-tile">
+        <div class="m-val">7,197 Apps</div>
+        <div class="m-lbl">iOS App Store Pricing, Rating &amp; Genre EDA</div>
+      </div>
+    </div>
   </header>
 
-
   <!-- ABOUT -->
-
   <section id="about">
-
-    <h2 class="section-title">
-      <span>01.</span> About Me
-    </h2>
-
+    <h2 class="section-title"><span>01.</span> About Me</h2>
     <div class="about">
-
       <p>
-        I'm a professional with experience in continuous improvement,
-        analytics, process optimization and project delivery who is
-        expanding into data science and artificial intelligence.
+        I'm a professional with experience in continuous improvement, analytics, process optimization,
+        and project delivery who is expanding into data science and artificial intelligence.
       </p>
-
       <p>
-        Through my Python for Data and AI bootcamp, I've worked on projects
-        covering Python programming, SQL, data analysis, machine learning,
-        NLP and AI applications.
+        Through my Python for Data and AI bootcamp, I've built end-to-end projects covering modular Python
+        application design, SQL and relational querying, exploratory data analysis, leakage-safe supervised
+        machine learning, NLP sentiment benchmarking, and LLM-integrated Streamlit apps.
       </p>
-
       <p>
-        This portfolio brings those projects together and shows the
-        progression of my technical skills throughout the program.
+        This portfolio brings those milestones and my team capstone together, highlighting exact metrics,
+        validation experiments, and engineering trade-offs from my notebooks and production code.
       </p>
-
     </div>
-
   </section>
 
-
-  <!-- PROJECTS -->
-
+  <!-- PROJECTS OVERVIEW GRID -->
   <section id="projects">
+    <h2 class="section-title"><span>02.</span> Featured Projects</h2>
+    <p class="section-desc">
+      Filter across my capstone deliverable, milestone projects, and learning repositories, or jump directly to the technical case studies below.
+    </p>
 
-    <h2 class="section-title">
-      <span>02.</span> Featured Projects
-    </h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Projects (7)</button>
+      <button class="filter-btn" data-filter="capstone">Capstone</button>
+      <button class="filter-btn" data-filter="ml">Machine Learning &amp; NLP</button>
+      <button class="filter-btn" data-filter="data">Python, SQL &amp; EDA</button>
+    </div>
 
     <div class="projects">
 
-
-      <!-- PROJECT 1 -->
-
-      <div class="project-card">
-
-        <h3>Python Foundations</h3>
-
-        <p>
-          My first milestone project focused on applying core Python
-          programming concepts and building a foundation for later
-          data-focused projects.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">Jupyter</span>
+      <!-- CAPSTONE -->
+      <div class="project-card featured-card" data-category="capstone ml">
+        <div>
+          <div class="card-eyebrow">Capstone Project &bull; Team Deliverable</div>
+          <h3>BuildWise — Residential Cost &amp; Schedule Estimator</h3>
+          <p>
+            Full-stack Streamlit app for Philippine residential builds combining Ridge cost regression,
+            Gradient Boosting duration forecasting, 8-trade cost shares, CPM Gantt scheduling, and
+            numeric-verified Claude Haiku explanations.
+          </p>
+          <div class="key-findings">
+            <strong>Results:</strong> 5.23% cost MAPE (0.9739 log-R&sup2;) &amp; 4.21% duration MAPE across 806 projects; regex numeric guardrails + deterministic fallback.
+          </div>
+          <div class="tags">
+            <span class="tag amber">Capstone</span>
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Claude Haiku</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne/Milestone-Project-1-Python-Foundations"
-          target="_blank"
-          class="project-link">
-          View Repository →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne/BuildWise-Capstone" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
+          <a href="#study-capstone" class="detail-jump">Case Study &darr;</a>
+        </div>
       </div>
 
-
-      <!-- PROJECT 2 -->
-
-      <div class="project-card">
-
-        <h3>SQL Learning Journal</h3>
-
-        <p>
-          A collection of my SQL exercises and learning activities,
-          documenting my progress with querying and working with
-          structured data.
-        </p>
-
-        <div class="tags">
-          <span class="tag">SQL</span>
-          <span class="tag">Databases</span>
-          <span class="tag">Data</span>
+      <!-- MILESTONE 1 -->
+      <div class="project-card" data-category="data">
+        <div>
+          <div class="card-eyebrow">Milestone Project 1 &bull; Individual</div>
+          <h3>SmartSpend — CLI Personal Expense Tracker</h3>
+          <p>
+            Modular 3-file Python command-line finance manager (<code>main.py</code>, <code>tracker.py</code>, <code>storage.py</code>)
+            with strict input validation, JSON persistence, CSV export, and automated 80%/100% monthly budget alerts.
+          </p>
+          <div class="key-findings">
+            <strong>Highlights:</strong> Zero third-party runtime dependencies, 6 expense categories, month/category filtering, and resilient file-recovery handling.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">CLI</span>
+            <span class="tag">JSON / CSV</span>
+            <span class="tag">Software Design</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne/SQL-Learning-Journal"
-          target="_blank"
-          class="project-link">
-          View Repository →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne/Milestone-Project-1-Python-Foundations" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
+          <a href="#study-m1" class="detail-jump">Case Study &darr;</a>
+        </div>
       </div>
 
-
-      <!-- PROJECT 3 -->
-
-      <div class="project-card">
-
-        <h3>Machine Learning</h3>
-
-        <p>
-          A milestone project exploring machine learning workflows,
-          model development and the application of Python to
-          predictive analysis.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">Jupyter</span>
+      <!-- MILESTONE 2 -->
+      <div class="project-card" data-category="data">
+        <div>
+          <div class="card-eyebrow">Milestone Project 2 &bull; EDA</div>
+          <h3>Apple App Store Pricing &amp; Ratings EDA</h3>
+          <p>
+            Statistical exploratory data analysis of 7,197 iOS apps examining pricing tiers, freemium vs. paid quality,
+            genre saturation, file size, and user rating volume drivers.
+          </p>
+          <div class="key-findings">
+            <strong>Results:</strong> Paid apps average 3.72 vs. 3.38 for free apps—largely driven by 22.88% unrated free apps; <code>log_rating_count</code> correlates at <em>r</em> = 0.45.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Jupyter</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne/Milestone-3-Machine-Learning"
-          target="_blank"
-          class="project-link">
-          View Repository →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="project-link">View GitHub &rarr;</a>
+          <a href="#study-m2" class="detail-jump">Case Study &darr;</a>
+        </div>
       </div>
 
-
-      <!-- PROJECT 4 -->
-
-      <div class="project-card">
-
-        <h3>NLP Sentiment Analysis</h3>
-
-        <p>
-          A sentiment analysis project comparing different approaches
-          to classifying IMDb movie reviews, including lexicon-based,
-          traditional machine learning and large language model methods.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">NLP</span>
-          <span class="tag">VADER</span>
-          <span class="tag">Machine Learning</span>
-          <span class="tag">LLM</span>
+      <!-- MILESTONE 3 -->
+      <div class="project-card" data-category="ml">
+        <div>
+          <div class="card-eyebrow">Milestone Project 3 &bull; Supervised ML</div>
+          <h3>Telco Customer Churn Prediction Pipeline</h3>
+          <p>
+            Leakage-free classification workflow comparing Dummy, Logistic Regression, Random Forest, and tuned
+            Gradient Boosting models across 7,032 telecom subscribers with decision threshold optimization.
+          </p>
+          <div class="key-findings">
+            <strong>Results:</strong> 0.8364 test ROC-AUC and 0.6251 test F1 (78.07% recall) at threshold 0.31; month-to-month contracts show 42.7% churn.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Gradient Boosting</span>
+            <span class="tag">Jupyter</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne"
-          target="_blank"
-          class="project-link">
-          View GitHub →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne/Milestone-3-Machine-Learning" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
+          <a href="#study-m3" class="detail-jump">Case Study &darr;</a>
+        </div>
       </div>
 
-
-      <!-- PROJECT 5 -->
-
-      <div class="project-card">
-
-        <h3>AI Application</h3>
-
-        <p>
-          An application project exploring how AI models can be integrated
-          into an interactive application using Python and Streamlit.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">AI</span>
-          <span class="tag">Streamlit</span>
-          <span class="tag">LLM</span>
+      <!-- MILESTONE 4 -->
+      <div class="project-card" data-category="ml">
+        <div>
+          <div class="card-eyebrow">Milestone Project 4 &bull; NLP &amp; LLMs</div>
+          <h3>Movie Review Sentiment &amp; LLM Benchmark</h3>
+          <p>
+            Three-paradigm sentiment benchmark comparing VADER, TF-IDF + Multinomial Na&iuml;ve Bayes, and zero-shot
+            Claude Haiku on 300 frozen IMDB test reviews and 30 linguistic hard cases.
+          </p>
+          <div class="key-findings">
+            <strong>Results:</strong> Claude Haiku achieved 92.00% accuracy (0.9196 Macro-F1) and 30/30 hard-case accuracy at $0.053/1k vs. 84.00% NB and 69.67% VADER.
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NLP</span>
+            <span class="tag">VADER</span>
+            <span class="tag">TF-IDF + NB</span>
+            <span class="tag">Claude Haiku</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne"
-          target="_blank"
-          class="project-link">
-          View GitHub →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="project-link">View GitHub &rarr;</a>
+          <a href="#study-m4" class="detail-jump">Case Study &darr;</a>
+        </div>
       </div>
 
-
-      <!-- PROJECT 6 -->
-
-      <div class="project-card">
-
-        <h3>Learning Journal</h3>
-
-        <p>
-          A record of my bootcamp learning journey, documenting technical
-          concepts, exercises and reflections throughout the program.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Learning</span>
-          <span class="tag">Python</span>
-          <span class="tag">Data & AI</span>
+      <!-- SQL LEARNING JOURNAL -->
+      <div class="project-card" data-category="data">
+        <div>
+          <div class="card-eyebrow">Data Engineering &amp; Querying</div>
+          <h3>SQL Learning Journal</h3>
+          <p>
+            A structured collection of SQL exercises and database querying labs documenting hands-on progress
+            with relational schemas, joins, aggregations, filtering, and analytical queries.
+          </p>
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">Databases</span>
+            <span class="tag">Data Querying</span>
+          </div>
         </div>
-
-        <a
-          href="https://github.com/paulealecmagne/Learning-Journal-Blog-Entry-1-"
-          target="_blank"
-          class="project-link">
-          View Repository →
-        </a>
-
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne/SQL-Learning-Journal" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
+        </div>
       </div>
 
+      <!-- LEARNING JOURNAL -->
+      <div class="project-card" data-category="data ml">
+        <div>
+          <div class="card-eyebrow">Technical Reflections</div>
+          <h3>Bootcamp Learning Journal</h3>
+          <p>
+            A written record of my Python for Data and AI bootcamp journey, documenting key technical concepts,
+            coding exercises, debugging lessons, and reflections across each module.
+          </p>
+          <div class="tags">
+            <span class="tag">Learning</span>
+            <span class="tag">Python</span>
+            <span class="tag">Data &amp; AI</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/paulealecmagne/Learning-Journal-Blog-Entry-1-" target="_blank" rel="noopener" class="project-link">View Repository &rarr;</a>
+        </div>
+      </div>
 
     </div>
-
   </section>
 
-
-  <!-- SKILLS -->
-
-  <section id="skills">
-
-    <h2 class="section-title">
-      <span>03.</span> Technical Skills
-    </h2>
-
-    <div class="skills">
-
-      <div class="skill">Python</div>
-      <div class="skill">SQL</div>
-      <div class="skill">Pandas</div>
-      <div class="skill">NumPy</div>
-      <div class="skill">Machine Learning</div>
-      <div class="skill">Natural Language Processing</div>
-      <div class="skill">Data Analysis</div>
-      <div class="skill">Streamlit</div>
-      <div class="skill">Tableau</div>
-      <div class="skill">Git</div>
-      <div class="skill">GitHub</div>
-      <div class="skill">Jupyter Notebook</div>
-
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT -->
-
-  <section id="contact" class="contact">
-
-    <h2 class="section-title">
-      <span>04.</span> Let's Connect
-    </h2>
-
-    <p>
-      I'm continuing to build my skills in data science, analytics and
-      artificial intelligence. Feel free to explore my GitHub repositories
-      and follow my learning journey.
+  <!-- TECHNICAL CASE STUDIES -->
+  <section id="deep-dives">
+    <h2 class="section-title"><span>03.</span> Technical Case Studies</h2>
+    <p class="section-desc">
+      Detailed breakdowns of datasets, cleaning steps, exploratory analysis, modeling decisions, evaluation metrics, and engineering guardrails verified directly from the project notebooks and source scripts.
     </p>
 
-    <a
-      href="https://github.com/paulealecmagne"
-      target="_blank"
-      class="button button-primary">
-      Visit My GitHub
-    </a>
+    <!-- CASE STUDY: CAPSTONE -->
+    <article id="study-capstone" class="case-study capstone-study">
+      <div class="case-header">
+        <div>
+          <div class="card-eyebrow">Capstone Deliverable &bull; Collaborative (Dustin Billones, Nathan Cual, Erika Dela Cruz, Alec Paule)</div>
+          <h3>BuildWise — Residential Cost &amp; Schedule Estimator</h3>
+          <p class="case-subtitle">
+            <strong>Objective:</strong> Unify early Philippine residential construction planning—cost per sqm, total PHP budget, 80% uncertainty range, 8-trade component breakdown, illustrative CPM Gantt schedule, and plain-language AI summary—into one Streamlit application from a 7-input project brief.
+          </p>
+        </div>
+        <a href="https://github.com/paulealecmagne/BuildWise-Capstone" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4>Datasets &amp; Lookup Artifacts</h4>
+          <ul>
+            <li><strong>Benchmark Dataset (<code>residential_projects.csv</code>):</strong> 806 synthetic benchmark-calibrated projects &times; 20 columns (0 missing, 0 duplicates; 427 Single-Detached, 234 Townhouse, 145 Duplex; 19 provinces led by Metro Manila with 209 rows), spanning 45.1–385.6 sqm, PHP 10,207–68,365/sqm, and 16–75 weeks.</li>
+            <li><strong>Supporting &amp; Schedule Assets:</strong> <code>buildwise_component_shares.csv</code> (15 tier &times; scope recipes across 8 trades), <code>Additional_Data.xlsx</code> (16-activity WBS schedule template), plus EDA tables <code>construction_estimates.csv</code> (1,000 rows) and <code>estimated_building_materials.csv</code> (194 rows).</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>Data Cleaning &amp; Exploratory Analysis</h4>
+          <ul>
+            <li><strong>Integrity &amp; Leakage Checks:</strong> Verified 0.0 PHP max gap between component sums and <code>estimated_total_cost_php</code>, 0.01 PHP max gap on <code>rate &times; area</code>, and excluded all target/component columns from <code>X</code>.</li>
+            <li><strong>EDA &amp; Province Experiment:</strong> Standardized columns, currency strings, and null tokens in <code>BuildWise_EDA.ipynb</code>; ran 5-fold stratified CV experiments proving full 19-province encoding outperformed Metro-vs-Other and no-location variants for cost (5.22% vs. 5.72% and 7.08% MAPE), while omitting province improved duration (4.46% vs. 4.47% MAPE).</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>ML Models, CPM Engine &amp; AI Guardrails</h4>
+          <ul>
+            <li><strong>Cost &amp; Duration Pipelines:</strong> <code>Ridge(alpha=1.0)</code> on <code>log(cost_per_sqm)</code> achieved 5.23% test MAPE (0.9739 log-R&sup2;, 95% bootstrap CI [4.55%, 5.87%] vs. 35.74% dummy baseline; 79% empirical coverage in the 80% CV band). <code>GradientBoostingRegressor(random_state=42)</code> on <code>log(weeks)</code> achieved 4.21% test MAPE (1.65 weeks MAE, 0.9609 log-R&sup2; vs. 20.77% dummy; 87% coverage).</li>
+            <li><strong>CPM &amp; Claude Haiku Layer:</strong> Scales a 16-task WBS forward/backward pass to predicted weeks and calls <code>claude-haiku-4-5-20251001</code> (<code>ai_explainer.py</code>) with a regex numeric allowlist (<code>numbers_pass_check</code>), <code>httpx&lt;0.28</code> fallback, and deterministic Python summary fallback.</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>App Architecture &amp; Automated Testing</h4>
+          <ul>
+            <li><strong>Modular Stack:</strong> <code>app.py</code> (custom slate/amber CSS UI), <code>ui_form.py</code> (1–9 storeys, up to 100,000 sqm), <code>buildwise_core.py</code> (single-source validation, ML inference, exact-sum breakdown, CPM), <code>app_logic.py</code>, and <code>dashboard.py</code> (Plotly bar &amp; Gantt charts).</li>
+            <li><strong>Stage Verification:</strong> Automated tests (<code>test_stage1.py</code>, <code>test_stage4.py</code>, <code>test_stage5.py</code>) verify exact benchmark outputs, extreme inputs (385.6 sqm, 3F Steel Frame), offline fallbacks, and hallucinated-number rejection.</li>
+          </ul>
+        </div>
+
+        <div class="case-box full">
+          <h4>Benchmark Verification Output (120 sqm, 2-Storey Townhouse, Mid-Range, New Complete Construction, Metro Manila)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Output View</th>
+                  <th>Predicted Value</th>
+                  <th>80% Residual Band / Breakdown</th>
+                  <th>Engineering &amp; Guardrail Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cost Estimate</strong></td>
+                  <td>PHP 35,931 / sqm &bull; PHP 4,311,714</td>
+                  <td>PHP 3,979,177 – 4,697,822 (5.2% test MAPE)</td>
+                  <td><code>Ridge(alpha=1.0)</code> trained on all 806 rows</td>
+                </tr>
+                <tr>
+                  <td><strong>8-Trade Breakdown</strong></td>
+                  <td>Finishing 30.0% &bull; Structural 24.9%</td>
+                  <td>Labor 20.0%, Electrical 8.0%, Plumbing 7.0%, Gen. Req. 5.0%, Other 3.5%, Mech. 1.5%</td>
+                  <td>Rounding remainder adjusted to sum exactly to PHP 4,311,714</td>
+                </tr>
+                <tr>
+                  <td><strong>CPM Schedule</strong></td>
+                  <td>41 Weeks</td>
+                  <td>38 – 44 Weeks (13 critical activities; 3 activities with slack float)</td>
+                  <td>Interactive red/blue Plotly Gantt chart</td>
+                </tr>
+                <tr>
+                  <td><strong>AI Explanation</strong></td>
+                  <td>Claude Haiku + Deterministic Fallback</td>
+                  <td>Discloses <code>SYNTHETIC - Benchmark Calibrated</code> dataset status</td>
+                  <td>Regex check blocks any number not in dashboard JSON</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Portfolio Takeaway:</strong> BuildWise demonstrates full-lifecycle Data &amp; AI engineering—from leakage-audited regression and CPM scheduling to production Streamlit deployment, automated testing, and numeric hallucination guardrails.
+      </div>
+    </article>
+
+    <!-- CASE STUDY: MILESTONE 1 -->
+    <article id="study-m1" class="case-study">
+      <div class="case-header">
+        <div>
+          <div class="card-eyebrow">Milestone Project 1 &bull; Individual Project (Alec Paule)</div>
+          <h3>SmartSpend — CLI Personal Expense Tracker</h3>
+          <p class="case-subtitle">
+            <strong>Objective:</strong> Build a reliable, zero-dependency Python command-line personal finance tool for logging expenses, filtering by category or month, exporting CSVs, and tracking monthly budget thresholds.
+          </p>
+        </div>
+        <a href="https://github.com/paulealecmagne/Milestone-Project-1-Python-Foundations" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4>Architecture &amp; Capabilities</h4>
+          <ul>
+            <li><strong>3-Module Separation:</strong> <code>main.py</code> (CLI menu loop and prompts), <code>tracker.py</code> (<code>ExpenseTracker</code> logic, filtering, summaries, and budget alerts), and <code>storage.py</code> (JSON persistence and CSV export).</li>
+            <li><strong>7 Menu Actions &amp; 6 Categories:</strong> Supports adding, viewing (sorted by date), filtering by category (<code>Food</code>, <code>Transport</code>, <code>Bills</code>, <code>Entertainment</code>, <code>Shopping</code>, <code>Other</code>) or <code>YYYY-MM</code> month, summarizing totals, configuring monthly limits, and exporting to CSV.</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>Validation, Alerts &amp; Debugging</h4>
+          <ul>
+            <li><strong>Defensive Input Hygiene:</strong> Validates positive finite amounts (blocking <code>NaN</code>/<code>inf</code>), strict <code>YYYY-MM-DD</code> dates via <code>datetime.strptime</code>, non-empty descriptions, and case-insensitive categories.</li>
+            <li><strong>Bug Fixes &amp; Thresholds:</strong> Triggers budget warnings at &ge;80% and exceeded alerts at &gt;100% of monthly limit; fixed budget-update disk persistence and narrowed exception handling to <code>(OSError, TypeError, ValueError)</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE STUDY: MILESTONE 2 -->
+    <article id="study-m2" class="case-study">
+      <div class="case-header">
+        <div>
+          <div class="card-eyebrow">Milestone Project 2 &bull; Exploratory Data Analysis</div>
+          <h3>Apple App Store Pricing &amp; Ratings EDA</h3>
+          <p class="case-subtitle">
+            <strong>Objective:</strong> Explore 7,197 iOS apps (<code>AppleStore.csv</code>) across 16 columns to evaluate how pricing tiers, genre competition, app file size, and rating volume influence user ratings.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4>Cleaning, Skewness &amp; Feature Engineering</h4>
+          <ul>
+            <li><strong>Data Audit:</strong> Verified 0 missing values and 0 duplicates across 7,197 apps; identified severe right-skewness in <code>price</code> (mean $1.73, median $0.00, max $299.99), <code>rating_count_tot</code> (mean 12,892.9, median 300, max 2,974,676), and <code>size_bytes</code> (mean ~199.13 MB, max ~3.75 GB).</li>
+            <li><strong>Engineered Features:</strong> Created <code>is_free</code>, <code>price_tier</code> (5 buckets), <code>size_mb</code>, <code>log_rating_count</code>, <code>is_rated</code>, and <code>high_rated</code> (<code>&ge; 4.0</code>).</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>Statistical Findings &amp; Visualizations</h4>
+          <ul>
+            <li><strong>Freemium vs. Paid Quality:</strong> Free apps represent 56.36% (4,056) vs. 43.64% paid (3,141); paid apps average 3.72 vs. 3.38 stars because 22.88% of free apps have 0 reviews (vs. 5.79% of paid apps), whereas rated apps average 4.04 vs. 3.95.</li>
+            <li><strong>Genre &amp; Engagement Drivers:</strong> Games account for 53.66% of apps (3,862), while Productivity (4.01) and Music (3.98) lead average rating; <code>log_rating_count</code> correlates with rating at <code>r = 0.45</code> vs. <code>r = 0.05</code> for raw price across 7 visualizations.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE STUDY: MILESTONE 3 -->
+    <article id="study-m3" class="case-study">
+      <div class="case-header">
+        <div>
+          <div class="card-eyebrow">Milestone Project 3 &bull; Supervised Classification</div>
+          <h3>Telco Customer Churn Prediction Pipeline</h3>
+          <p class="case-subtitle">
+            <strong>Objective:</strong> Build a leak-free machine learning pipeline on 7,032 telecom customer records to predict customer churn and optimize probability thresholds for retention outreach.
+          </p>
+        </div>
+        <a href="https://github.com/paulealecmagne/Milestone-3-Machine-Learning" target="_blank" rel="noopener" class="button button-secondary">GitHub Repo &rarr;</a>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4>Preprocessing &amp; Feature Engineering</h4>
+          <ul>
+            <li><strong>Data Hygiene:</strong> Coerced <code>TotalCharges</code> to numeric and removed 11 blank-charge rows (7,043 &rarr; 7,032; 26.58% churn rate), dropped <code>customerID</code>, mapped binary columns to <code>0/1</code>, and engineered <code>ServiceCount</code>, <code>AvgMonthlyCharge</code>, and <code>ChargeRatio</code>.</li>
+            <li><strong>Leakage Prevention:</strong> Performed an 80/20 stratified split (5,625 train / 1,407 test) before fitting <code>StandardScaler</code> and <code>OneHotEncoder(handle_unknown="ignore")</code> inside <code>ColumnTransformer</code> and <code>Pipeline</code>.</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>Model Benchmark &amp; Threshold Tuning</h4>
+          <ul>
+            <li><strong>Model Selection:</strong> Compared Dummy, Logistic Regression, Random Forest, and Gradient Boosting via 5-fold Stratified CV; tuned Gradient Boosting via <code>RandomizedSearchCV</code> (15 candidates, 75 fits), achieving 0.8482 CV ROC-AUC and 0.8364 test ROC-AUC.</li>
+            <li><strong>Threshold Optimization:</strong> Tuning probability threshold on out-of-fold predictions from 0.50 to 0.31 boosted test F1 from 0.5567 to 0.6251 (78.07% recall, catching 292 of 374 churned test customers).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE STUDY: MILESTONE 4 -->
+    <article id="study-m4" class="case-study">
+      <div class="case-header">
+        <div>
+          <div class="card-eyebrow">Milestone Project 4 &bull; NLP &amp; LLM Benchmarking</div>
+          <h3>Movie Review Sentiment Classification &amp; LLM Benchmark</h3>
+          <p class="case-subtitle">
+            <strong>Objective:</strong> Compare VADER, TF-IDF + Multinomial Na&iuml;ve Bayes, and zero-shot Claude Haiku across 300 frozen IMDB movie reviews and 30 linguistic hard cases to evaluate accuracy vs. latency and API cost.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4>Data Hygiene &amp; LLM Caching Pipeline</h4>
+          <ul>
+            <li><strong>Deduplicated Benchmark:</strong> Removed 418 exact duplicate reviews from <code>IMDB-Dataset.csv</code> (50,000 &rarr; 49,582), freezing a stratified <code>test_300.csv</code> split (151 positive, 149 negative) alongside <code>train.csv</code> (39,665 rows) and 30 custom hard cases across 7 linguistic categories.</li>
+            <li><strong>Cache &amp; Recovery Engineering:</strong> Logged prompts, tokens, and latency to <code>llm_cache.jsonl</code>, serialized <code>naive_bayes_model.pkl</code> and <code>tfidf_vectorizer.pkl</code>, and recovered 5 missing/verbose LLM responses via a 256-token retry pass.</li>
+          </ul>
+        </div>
+
+        <div class="case-box">
+          <h4>Benchmark Results &amp; Hard-Case Diagnostics</h4>
+          <ul>
+            <li><strong>300-Review Test Set:</strong> VADER scored 69.67% accuracy (0.6884 Macro-F1, 91 errors, $0 cost); TF-IDF + Na&iuml;ve Bayes scored 84.00% accuracy (0.8400 Macro-F1, 48 errors, 0.0089 s/1,000, $0 cost); Claude Haiku 5.5 scored 92.00% accuracy (0.9196 Macro-F1, 24 errors, 151,171 input + 1,553 output tokens, $0.053/1,000).</li>
+            <li><strong>30 Linguistic Hard Cases:</strong> Claude Haiku achieved 30/30 (100%) vs. 21/30 (70%) for both VADER and Na&iuml;ve Bayes, resolving all 13 model disagreements on sarcasm, contrast, and implicit sentiment.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
 
   </section>
 
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title"><span>04.</span> Technical Skills</h2>
+    <div class="skills-categories">
+      <div class="skill-panel">
+        <h3>Programming &amp; Data Analysis</h3>
+        <div class="skills">
+          <div class="skill">Python</div>
+          <div class="skill">SQL</div>
+          <div class="skill">Pandas</div>
+          <div class="skill">NumPy</div>
+          <div class="skill">Jupyter Notebook</div>
+          <div class="skill">Feature Engineering</div>
+          <div class="skill">Statistical EDA</div>
+        </div>
+      </div>
+
+      <div class="skill-panel">
+        <h3>Machine Learning &amp; NLP</h3>
+        <div class="skills">
+          <div class="skill">Scikit-learn</div>
+          <div class="skill">Gradient Boosting</div>
+          <div class="skill">Ridge &amp; Logistic Regression</div>
+          <div class="skill">Random Forest</div>
+          <div class="skill">TF-IDF &amp; Na&iuml;ve Bayes</div>
+          <div class="skill">VADER Sentiment</div>
+          <div class="skill">Cross-Validation &amp; Tuning</div>
+        </div>
+      </div>
+
+      <div class="skill-panel">
+        <h3>Generative AI &amp; LLMs</h3>
+        <div class="skills">
+          <div class="skill">Anthropic Claude API</div>
+          <div class="skill">Zero-Shot Classification</div>
+          <div class="skill">Prompt Engineering</div>
+          <div class="skill">Numeric Hallucination Guardrails</div>
+          <div class="skill">Deterministic Fallbacks</div>
+          <div class="skill">JSONL Caching &amp; Telemetry</div>
+        </div>
+      </div>
+
+      <div class="skill-panel">
+        <h3>Visualization &amp; Deployment</h3>
+        <div class="skills">
+          <div class="skill">Streamlit</div>
+          <div class="skill">Plotly</div>
+          <div class="skill">Matplotlib &amp; Seaborn</div>
+          <div class="skill">Tableau</div>
+          <div class="skill">Git &amp; GitHub</div>
+          <div class="skill">Automated Testing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2 class="section-title"><span>05.</span> Let's Connect</h2>
+    <p>
+      I'm continuing to build my skills in data science, analytics, and artificial intelligence.
+      Feel free to explore my GitHub repositories, inspect the BuildWise capstone code, and follow my learning journey.
+    </p>
+    <a href="https://github.com/paulealecmagne" target="_blank" rel="noopener" class="button button-primary">
+      Visit My GitHub
+    </a>
+  </section>
 
   <!-- FOOTER -->
-
   <footer>
-    Built by Alec Magne Paule • Python for Data & AI Portfolio
+    Built by Alec Magne Paule &bull; Python for Data &amp; AI Portfolio
   </footer>
 
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const cats = card.dataset.category || '';
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Updated index.html successfully. Bytes:", len(html_code))
